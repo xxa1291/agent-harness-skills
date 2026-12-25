@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "agent-harness",
-  "version": "1.0.0",
-  "description": "通过需求问答或代码分析建立项目知识库，持续核对文档与实现。",
+  "version": "1.1.0",
+  "description": "通过需求问答或代码分析建立项目知识库，按任务选择上下文、分析跨仓库影响并核对文档与实现。",
   "author": {
     "name": "xxa1291"
   },
@@ -11,7 +11,7 @@
     "com.openai": {
       "interface": {
         "displayName": "Agent Harness",
-        "shortDescription": "初始化项目知识库，检查文档与代码的一致性",
+        "shortDescription": "建立和维护项目知识库，分析跨仓库影响",
         "developerName": "xxa1291",
         "category": "Coding",
         "capabilities": [
@@ -20,7 +20,8 @@
         ],
         "defaultPrompt": [
           "通过问答帮我初始化项目知识库",
-          "只读检查项目文档与代码之间的差异"
+          "只读检查项目文档与代码之间的差异",
+          "分析接口变更对前后端的影响"
         ]
       }
     }

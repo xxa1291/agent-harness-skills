@@ -1,4 +1,4 @@
-"""Sync the two standalone Markdown skills into the local marketplace plugin."""
+"""Sync standalone skills into the local marketplace plugin."""
 import argparse
 from pathlib import Path
 
@@ -8,7 +8,8 @@ TARGET = ROOT / "plugins" / "agent-harness" / "skills"
 
 
 def files(base):
-    return {p.relative_to(base): p.read_bytes() for p in base.rglob("*.md")}
+    return {p.relative_to(base): p.read_bytes() for p in base.rglob("*")
+            if p.is_file() and p.suffix in {".md", ".yaml", ".py"}}
 
 
 def main():
@@ -16,7 +17,7 @@ def main():
     parser.add_argument("--check", action="store_true", help="Check without writing")
     args = parser.parse_args()
     src = files(SOURCE)
-    for name in ("project-init", "knowledge-maintenance"):
+    for name in ("project-init", "knowledge-maintenance", "knowledge-orchestrator"):
         if Path(name, "SKILL.md") not in src:
             parser.error(f"Missing skill: {name}")
     if not args.check:
@@ -27,7 +28,7 @@ def main():
     dst = files(TARGET)
     diff = sorted(str(p) for p in src.keys() | dst.keys() if src.get(p) != dst.get(p))
     if diff:
-        parser.error("Review differing Markdown files: " + ", ".join(diff))
+        parser.error("Review differing skill files: " + ", ".join(diff))
     print(f"Verified {len(src)} skill files.")
 
 
