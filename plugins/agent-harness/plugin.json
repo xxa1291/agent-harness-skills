@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "agent-harness",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "通过需求问答或代码分析建立项目知识库，按任务选择上下文、分析跨仓库影响并核对文档与实现。",
   "author": {
     "name": "xxa1291"
