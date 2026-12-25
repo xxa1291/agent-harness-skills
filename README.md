@@ -6,7 +6,21 @@
 - [knowledge-orchestrator](skills/knowledge-orchestrator/SKILL.md) 按任务选读文档，追踪跨仓库接口影响，评估知识库健康度。
 - [knowledge-maintenance](skills/knowledge-maintenance/SKILL.md) 对照实现和需求检查文档。默认巡检只读，明确要求同步才修改文档。
 
-## 安装 Agent Harness
+## DeepSeek Harness（DSH）
+
+在「插件」中选择从 Git 仓库安装，填写仓库根地址：
+
+```text
+https://github.com/xxa1291/agent-harness-skills.git
+```
+
+若旧任务提示缺少组合包，请新建安装任务，选择最新 main。启用 agent-harness-skills 后，在新会话中查看技能列表，检查上面的三个名称。工作区或个人目录中已有同名技能时，请先核对来源。
+
+根目录 package.json 通过 dsh.bundle.patch 加载 cordis.patch.yml。入口 index.mjs 使用宿主的文件系统技能提供程序，只注册随包分发的 skills/，不改写用户目录。需要提供 skills 服务和 @deepseek-ai/dsh-skill-filesystem 的 DSH 环境。已用 0.2.2-rc.5 和 0.3.0-rc.4 的官方组件验证注册与读取，未覆盖所有桌面端版本。
+
+维护者可在仓库根目录执行 `npm install --ignore-scripts` 和 `npm test` 验证三个技能及引用资源。用户通过 DSH 安装时无需手动执行这些命令。
+
+## Codex 插件市场
 
 在支持本地插件市场的桌面端，打开「插件 → 添加 → 添加插件市场」，填写下面的仓库地址。
 

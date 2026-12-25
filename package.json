@@ -1,0 +1,37 @@
+{
+  "name": "agent-harness-skills",
+  "version": "1.1.0",
+  "description": "Agent Harness 中文项目知识库技能包",
+  "type": "module",
+  "main": "./index.mjs",
+  "files": [
+    "index.mjs",
+    "cordis.patch.yml",
+    "skills/"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-skill-filesystem": ">=0.2.2-rc.5 <1.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh-skill-filesystem": {
+      "optional": true
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xxa1291/agent-harness-skills.git"
+  },
+  "devDependencies": {
+    "@deepseek-ai/dsh-skill-filesystem": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-skill": "0.3.0-rc.4",
+    "@deepseek-ai/cordis": "4.2.1"
+  },
+  "scripts": {
+    "test": "node scripts/test-dsh.mjs"
+  }
+}
