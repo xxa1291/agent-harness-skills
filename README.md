@@ -55,7 +55,7 @@ codex plugin add agent-harness@agent-harness-skills
 
 ## 范围
 
-功能设计放在 `agent_docs/specs/`，执行计划放在 `agent_docs/plans/`。可选用 Superpowers 的 brainstorming 辅助访谈。三个技能也能独立使用，不包含开发执行器、定时调度器或自动发布流程。
+默认在 `agent_docs/` 下使用 `PRD.md`（需求）、`SPEC.md`（设计）、`PLAN.md`（计划）、`ACCEPTANCE.md`（验收）和 `BOUNDARY.md`（边界）。各模块标题下直接展示正文，不生成模块索引。可选用 Superpowers 的 brainstorming 辅助访谈。三个技能也能独立使用，不包含开发执行器、定时调度器或自动发布流程。
 
 ## 维护
 
