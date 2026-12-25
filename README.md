@@ -5,11 +5,30 @@
 - [project-init](skills/project-init/SKILL.md) 梳理需求和架构，补齐项目根目录的 `AGENTS.md` 和 `agent_docs/`。已有文档优先引用。
 - [knowledge-maintenance](skills/knowledge-maintenance/SKILL.md) 对照实现和需求检查文档。默认巡检只读，明确要求同步才修改文档。
 
-## 使用
+## 安装 Agent Harness
+
+在支持本地插件市场的桌面端，打开「插件 → 添加 → 添加插件市场」，填写下面的仓库地址。
+
+```text
+https://github.com/xxa1291/agent-harness-skills.git
+```
+
+添加后进入「浏览目录」，选择市场 **Agent Harness Skills**，找到 **Agent Harness** 并安装。一个插件包含上述两个技能。已有同名个人技能时，建议只启用一套以免重复。
+
+也可在支持 plugin 命令的 Codex CLI 中执行：
+
+```sh
+codex plugin marketplace add xxa1291/agent-harness-skills
+codex plugin add agent-harness@agent-harness-skills
+```
+
+## 单独安装技能
 
 下载仓库，分别将 `skills/` 下的两个完整子目录放入所用客户端支持的技能目录，保留各自的 `references/`。也可以让支持读取文件的 Agent 直接阅读对应的 SKILL.md 和引用文件，再指定目标项目。不同客户端的调用语法可能不同。
 
-在目标项目中任选一条开始：
+## 开始使用
+
+在目标项目中选择对应技能，再输入任务。例如
 
 > $project-init 我想做一个设备预约系统。每轮问我一个问题，确认方案后再生成文档。
 
@@ -20,3 +39,7 @@
 ## 范围
 
 功能设计放在 `agent_docs/specs/`，执行计划放在 `agent_docs/plans/`。可选用 Superpowers 的 brainstorming 辅助访谈。两个技能也能独立使用，不包含开发执行器、定时调度器或自动发布流程。
+
+## 维护
+
+编辑根目录 `skills/` 中的源文件，执行 `python scripts/sync_skills.py` 更新插件副本。发布前执行 `python scripts/sync_skills.py --check` 验证内容一致，并在插件内容变化时更新 [plugin.json](plugins/agent-harness/plugin.json) 的版本。移除旧文件时需手动检查两处目录，脚本不会自动删除文件。
