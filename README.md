@@ -2,7 +2,7 @@
 
 用三个中文 Skill 建立和维护软件项目的知识库。新项目从需求问答开始，已有项目从代码和文档开始。
 
-- [project-init](skills/project-init/SKILL.md) 梳理需求和架构，补齐项目根目录的 `AGENTS.md` 和 `agent_docs/`。已有文档优先引用。
+- [project-init](skills/project-init/SKILL.md) 梳理需求和架构，在 `AGENTS.md` 中明确各模块的技术文档路径，优先复用已有文件。
 - [knowledge-orchestrator](skills/knowledge-orchestrator/SKILL.md) 按任务选读文档，追踪跨仓库接口影响，评估知识库健康度。
 - [knowledge-maintenance](skills/knowledge-maintenance/SKILL.md) 对照实现和需求检查文档。默认巡检只读，明确要求同步才修改文档。
 
@@ -55,7 +55,7 @@ codex plugin add agent-harness@agent-harness-skills
 
 ## 范围
 
-默认在 `agent_docs/` 下使用 `PRD.md`（需求）、`SPEC.md`（设计）、`PLAN.md`（计划）、`ACCEPTANCE.md`（验收）和 `BOUNDARY.md`（边界）。各模块标题下直接展示正文，不生成模块索引。可选用 Superpowers 的 brainstorming 辅助访谈。三个技能也能独立使用，不包含开发执行器、定时调度器或自动发布流程。
+三个技能都从适用的 `AGENTS.md` 读取生效的文档导航，按入口文件所在目录解析相对链接，忽略注释中的历史入口。项目可自定目录和文件名。没有既定布局时，建议使用 `PRD.md`（需求）、`SPEC.md`（设计）、`PLAN.md`（计划）、`ACCEPTANCE.md`（验收）和 `BOUNDARY.md`（边界）。各模块标题下直接展示正文，不生成模块索引。可选用 Superpowers 的 brainstorming 辅助访谈。三个技能也能独立使用，不包含开发执行器、定时调度器或自动发布流程。
 
 ## 维护
 

@@ -10,11 +10,21 @@ LINK = re.compile(r'\[[^\]\n]*\]\(\s*(?:<([^>]+)>|([^\s()]+))(?:\s+["\'][^"\']*[
 
 def links(source):
     fence = ""
+    comment = False
     for number, line in enumerate(source.splitlines(), 1):
         if fence:
             if re.fullmatch(r" {0,3}" + fence[0] + "{" + str(len(fence)) + r",}\s*", line):
                 fence = ""
             continue
+        if comment:
+            _, end, line = line.partition("-->")
+            if not end:
+                continue
+            comment = False
+        if not re.match(r"^ {0,3}(`{3,}|~{3,})", line):
+            line = re.sub(r"<!--.*?-->", "", line)
+            line, start, _ = line.partition("<!--")
+            comment = bool(start)
         match = re.match(r"^ {0,3}(\x60{3,}|~{3,})", line)
         if match:
             fence = match[1]
